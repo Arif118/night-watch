@@ -1655,13 +1655,13 @@ def gemini_compile(ruleset):
     Only called at SESSION_START / RULES_UPDATE compile time."""
     key = os.environ.get("GEMINI_API_KEY")
     if not key:
-        return None
+        return "API Key Not Found"
     try:
         from google import genai
         from google.genai import types
         import concurrent.futures
     except Exception:
-        return None
+        return "ERROR Raised"
     prompt = (
         "Compile this ruleset from spoken English into exact JSON. Follow the "
         "language summary below exactly. Every rule text means exactly one rule.\n\n"
@@ -1689,7 +1689,7 @@ def gemini_compile(ruleset):
         data = json.loads(text)
         return validate_compiled(data, ruleset)
     except Exception:
-        return None
+        return "ERROR#2"
 
 
 def compile_ruleset(ruleset):
